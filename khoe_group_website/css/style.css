@@ -2823,3 +2823,162 @@ html {
     }
 
 }
+/* ==========================================
+   KHOÉ GROUP - RESPONSIVE MOBILE NAVIGATION
+========================================== */
+
+/* TABLETS AND MOBILE DEVICES */
+
+@media screen and (max-width: 900px) {
+
+    .site-header {
+        height: 75px;
+        padding: 0 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        z-index: 1000;
+    }
+
+    /* LOGO */
+
+    .brand {
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .brand-mark {
+        font-size: 29px;
+        padding-right: 12px;
+    }
+
+    .brand-name {
+        font-size: 15px;
+        letter-spacing: 3px;
+    }
+
+    .brand-name small {
+        font-size: 6px;
+        letter-spacing: 1.5px;
+    }
+
+    /* HAMBURGER MENU BUTTON */
+
+    .menu-toggle {
+        display: block;
+        font-size: 28px;
+        padding: 8px;
+        cursor: pointer;
+        color: #f6c4d8;
+        background: transparent;
+        border: none;
+        z-index: 1002;
+    }
+
+    /* MOBILE NAVIGATION MENU */
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+
+        gap: 0;
+
+        background: #24121c;
+        padding: 15px 6% 25px;
+
+        border-top: 1px solid rgba(231, 160, 188, 0.25);
+        border-bottom: 1px solid rgba(231, 160, 188, 0.25);
+
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+
+        z-index: 1001;
+    }
+
+    /* SHOW MENU WHEN BUTTON IS CLICKED */
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    /* INDIVIDUAL NAVIGATION LINKS */
+
+    .main-nav a {
+        display: block;
+        width: 100%;
+        padding: 15px 5px;
+
+        font-size: 13px;
+        letter-spacing: 1.5px;
+
+        border-bottom: 1px solid rgba(231, 160, 188, 0.12);
+    }
+
+    /* START A PROJECT BUTTON */
+
+    .main-nav .nav-cta {
+        margin-top: 15px;
+        padding: 14px 17px;
+        text-align: center;
+        border: 1px solid #e7a0bc;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE PHONES
+========================================== */
+
+@media screen and (max-width: 480px) {
+
+    .site-header {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .brand-mark {
+        font-size: 26px;
+    }
+
+    .brand-name {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .brand-name small {
+        font-size: 5.5px;
+        letter-spacing: 1px;
+    }
+
+    .menu-toggle {
+        font-size: 26px;
+    }
+
+    .announcement {
+        font-size: 8px;
+        letter-spacing: 1px;
+        gap: 7px;
+        padding: 0 5px;
+        text-align: center;
+    }
+
+}
+
+
+/* ==========================================
+   PREVENT HORIZONTAL PAGE OVERFLOW
+========================================== */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
