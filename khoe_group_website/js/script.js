@@ -1,8 +1,20 @@
+```javascript
 // ==========================================
 // KHOÉ GROUP WEBSITE INTERACTIONS
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    // ==========================================
+    // EMAILJS INITIALISATION
+    // ==========================================
+
+    if (typeof emailjs !== "undefined") {
+        emailjs.init({
+            publicKey: "5VWEwpoxPiLDeXyT3"
+        });
+    }
+
 
     // ==========================================
     // UPDATE FOOTER YEAR
@@ -101,17 +113,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (studioForm) {
 
         const preview = document.getElementById("studioPreview");
-
         const previewBrand = document.getElementById("previewBrand");
-
         const previewHeading = document.getElementById("previewHeading");
-
         const previewDescription = document.getElementById("previewDescription");
-
         const previewKicker = document.getElementById("previewKicker");
 
-
-        // GET SELECTED RADIO BUTTON VALUE
 
         function getSelectedValue(name) {
 
@@ -123,8 +129,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-
-        // UPDATE LIVE PREVIEW
 
         function updatePreview() {
 
@@ -165,8 +169,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
 
-            // UPDATE HEADING FONT
-
             if (preview && fontChoice) {
 
                 preview.style.setProperty(
@@ -176,8 +178,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             }
 
-
-            // UPDATE COLOURS
 
             if (preview && palette) {
 
@@ -205,8 +205,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-
-        // UPDATE PREVIEW WHEN CUSTOMER MAKES CHANGES
 
         studioForm.addEventListener("input", updatePreview);
 
@@ -237,8 +235,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 getSelectedValue("fonts");
 
 
-            // COLLECT ALL SELECTED WEBSITE FEATURES
-
             const selectedFeatures = Array.from(
 
                 studioForm.querySelectorAll(
@@ -255,8 +251,6 @@ document.addEventListener("DOMContentLoaded", function () {
             const notes =
                 studioForm.elements.notes.value.trim() || "No additional notes";
 
-
-            // BUILD THE COMPLETE BRIEF
 
             const brief = [
 
@@ -319,17 +313,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             sendBriefButton.addEventListener("click", function () {
 
-                // CREATE THE BRIEF
-
                 const brief = createDesignBrief();
 
-
-                // SAVE BRIEF TEMPORARILY
-
                 localStorage.setItem("khoeDesignBrief", brief);
-
-
-                // REDIRECT TO START A PROJECT PAGE
 
                 window.location.href = "order.html#projectIdea";
 
@@ -352,17 +338,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (savedBrief) {
 
-            // AUTOMATICALLY INSERT THE DESIGN BRIEF
-
             projectIdea.value = savedBrief;
 
-
-            // REMOVE SAVED BRIEF AFTER TRANSFER
-
             localStorage.removeItem("khoeDesignBrief");
-
-
-            // SCROLL TO THE FILLED TEXTAREA
 
             setTimeout(function () {
 
@@ -384,21 +362,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==========================================
-    // START A PROJECT - EMAIL ENQUIRY
+    // START A PROJECT - EMAILJS ENQUIRY SYSTEM
     // ==========================================
 
     const projectForm = document.getElementById("projectForm");
 
     if (projectForm) {
 
-        projectForm.addEventListener("submit", function (event) {
+        projectForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
-
-            // CHECK REQUIRED FIELDS
-
             if (!projectForm.reportValidity()) {
+                return;
+            }
+
+            if (typeof emailjs === "undefined") {
+
+                alert("The email service is currently unavailable. Please try again later.");
 
                 return;
 
@@ -408,81 +389,118 @@ document.addEventListener("DOMContentLoaded", function () {
             const formData = new FormData(projectForm);
 
 
-            // COLLECT ALL CUSTOMER INFORMATION
+            // COLLECT CUSTOMER INFORMATION
 
-            const details = [
+            const templateParams = {
 
-                "KHOÉ GROUP WEBSITE PROJECT ENQUIRY",
+                name: formData.get("name"),
 
-                "====================================",
+                business: formData.get("business"),
 
-                "",
+                email: formData.get("email"),
 
-                "CUSTOMER DETAILS",
+                phone: formData.get("phone"),
 
-                "Full Name: " + formData.get("name"),
+                service: formData.get("service"),
 
-                "Business Name: " + formData.get("business"),
+                existing: formData.get("existing"),
 
-                "Email Address: " + formData.get("email"),
+                budget: formData.get("budget") || "Not specified",
 
-                "Phone Number: " + formData.get("phone"),
+                message: formData.get("message")
 
-                "",
-
-                "PROJECT INFORMATION",
-
-                "Service Required: " + formData.get("service"),
-
-                "Existing Website: " + formData.get("existing"),
-
-                "Estimated Budget: " +
-                    (formData.get("budget") || "Not specified"),
-
-                "",
-
-                "BUSINESS AND WEBSITE BRIEF",
-
-                formData.get("message")
-
-            ].join("\n");
+            };
 
 
-            // BUSINESS EMAIL ADDRESS
+            // PREVENT MULTIPLE SUBMISSIONS
 
-            const businessEmail = "info.khoegroup@gmail.com";
+            const submitButton = projectForm.querySelector(
+                'button[type="submit"], input[type="submit"]'
+            );
 
+            const originalButtonText = submitButton
+                ? submitButton.textContent
+                : "";
 
-            // PREPARE EMAIL
+            if (submitButton) {
 
-            const subject = "New KHOÉ GROUP Project Enquiry";
+                submitButton.disabled = true;
 
-            const mailto =
-
-                "mailto:" + businessEmail +
-
-                "?subject=" + encodeURIComponent(subject) +
-
-                "&body=" + encodeURIComponent(details);
-
-
-            // DISPLAY SUCCESS MESSAGE
-
-            const success = document.getElementById("formSuccess");
-
-            if (success) {
-
-                success.classList.add("show");
+                submitButton.textContent = "SENDING...";
 
             }
 
 
-            // OPEN CUSTOMER EMAIL APPLICATION
+            try {
 
-            window.location.href = mailto;
+                // SEND ENQUIRY TO KHOÉ GROUP
+
+                await emailjs.send(
+                    "service_zbxnmx",
+                    "template_562st79",
+                    templateParams
+                );
+
+
+                // SEND AUTOMATIC CONFIRMATION TO CUSTOMER
+
+                await emailjs.send(
+                    "service_zbxnmx",
+                    "template_a87i8q3",
+                    templateParams
+                );
+
+
+                // DISPLAY SUCCESS MESSAGE
+
+                const success = document.getElementById("formSuccess");
+
+                if (success) {
+
+                    success.textContent =
+                        "Thank you for contacting KHOÉ GROUP! Your enquiry has been received. We will get back to you as soon as possible.";
+
+                    success.classList.add("show");
+
+                } else {
+
+                    alert(
+                        "Thank you! Your enquiry has been sent successfully."
+                    );
+
+                }
+
+
+                // CLEAR FORM AFTER SUCCESSFUL SUBMISSION
+
+                projectForm.reset();
+
+
+            } catch (error) {
+
+                console.error("EmailJS Error:", error);
+
+                alert(
+                    "Sorry, we could not send your enquiry. Please try again or contact us directly at info.khoegroup@gmail.com."
+                );
+
+            } finally {
+
+                // RESTORE SUBMIT BUTTON
+
+                if (submitButton) {
+
+                    submitButton.disabled = false;
+
+                    submitButton.textContent = originalButtonText;
+
+                }
+
+            }
 
         });
 
     }
 
 });
+```
