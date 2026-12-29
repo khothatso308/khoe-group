@@ -1,4 +1,3 @@
-```javascript
 // ==========================================
 // KHOE GROUP WEBSITE INTERACTIONS
 // ==========================================
@@ -461,4 +460,3 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
-```
