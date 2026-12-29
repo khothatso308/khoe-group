@@ -1,0 +1,201 @@
+/* ==========================================
+   KHOE GROUP - LEGAL PAGES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: #ffffff;
+    color: #242024;
+    line-height: 1.8;
+}
+
+/* HEADER */
+
+.legal-header {
+    background: #24121c;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.legal-logo {
+    color: #ffffff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+.legal-logo span {
+    display: block;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 7px;
+    text-align: center;
+}
+
+.legal-home {
+    color: #e7a0bc;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.legal-home:hover {
+    color: white;
+}
+
+/* HERO */
+
+.legal-hero {
+    background: #f8f5f6;
+    padding: 75px 8%;
+    text-align: center;
+    border-bottom: 3px solid #641b35;
+}
+
+.legal-hero small {
+    color: #741c3a;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.legal-hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 15px 0;
+    color: #24121c;
+}
+
+.legal-hero p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* CONTENT */
+
+.legal-container {
+    max-width: 950px;
+    margin: 70px auto;
+    padding: 0 25px;
+}
+
+.legal-section {
+    margin-bottom: 38px;
+}
+
+.legal-section h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 25px;
+    color: #641b35;
+    margin-bottom: 13px;
+}
+
+.legal-section h3 {
+    font-size: 17px;
+    margin: 20px 0 10px;
+}
+
+.legal-section p {
+    color: #555;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.legal-section ul {
+    margin: 12px 0 15px 25px;
+    color: #555;
+}
+
+.legal-section li {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.legal-highlight {
+    background: #f8f3f5;
+    border-left: 4px solid #741c3a;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.legal-highlight p {
+    margin: 0;
+}
+
+/* LINKS */
+
+.legal-section a {
+    color: #741c3a;
+    overflow-wrap: anywhere;
+}
+
+.legal-section a:hover {
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+.legal-footer {
+    background: #24121c;
+    color: white;
+    padding: 40px 8%;
+    text-align: center;
+}
+
+.legal-footer h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.legal-footer p {
+    color: #e7a0bc;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.legal-footer a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .legal-header {
+        padding: 20px 5%;
+    }
+
+    .legal-logo {
+        font-size: 21px;
+    }
+
+    .legal-home {
+        font-size: 11px;
+    }
+
+    .legal-hero {
+        padding: 55px 6%;
+    }
+
+    .legal-container {
+        margin: 45px auto;
+        padding: 0 20px;
+    }
+
+    .legal-section h2 {
+        font-size: 22px;
+    }
+
+}
