@@ -152,15 +152,13 @@
           <label>
             Estimated budget (ZAR)
 
-            <select name="budget">
-              <option value="">Choose a range</option>
-              <option>Under R2,000</option>
-              <option>R2,000 – R5,000</option>
-              <option>R5,000 – R10,000</option>
-              <option>R10,000+</option>
-              <option>I'd like guidance</option>
-            </select>
-
+           <select id="budget" name="budget" required>
+    <option value="">Select your budget</option>
+    <option value="R500 - R1,500">R500 - R1,500</option>
+    <option value="R1,501 - R2,500">R1,501 - R2,500</option>
+    <option value="R2,501 - R3,500">R2,501 - R3,500</option>
+    <option value="R3,501 - R5,000">R3,501 - R5,000</option>
+</select>
           </label>
 
         </div>
