@@ -1,6 +1,6 @@
 ```javascript
 // ==========================================
-// KHOÉ GROUP WEBSITE INTERACTIONS
+// KHOE GROUP WEBSITE INTERACTIONS
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const isOpen = navigation.classList.toggle("open");
 
-            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.setAttribute("aria-expanded", isOpen);
 
             menuButton.textContent = isOpen ? "×" : "☰";
 
@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if ("IntersectionObserver" in window) {
 
-        const observer = new IntersectionObserver(function (entries, currentObserver) {
+        const observer = new IntersectionObserver(function (entries, observer) {
 
             entries.forEach(function (entry) {
 
@@ -79,33 +79,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     entry.target.classList.add("visible");
 
-                    currentObserver.unobserve(entry.target);
+                    observer.unobserve(entry.target);
 
                 }
 
             });
 
-        }, { threshold: 0.12 });
+        }, {
+            threshold: 0.12
+        });
 
         revealItems.forEach(function (item) {
-
             observer.observe(item);
-
         });
 
     } else {
 
         revealItems.forEach(function (item) {
-
             item.classList.add("visible");
-
         });
 
     }
 
 
     // ==========================================
-    // DESIGN STUDIO - LIVE WEBSITE PREVIEW
+    // DESIGN STUDIO
     // ==========================================
 
     const studioForm = document.getElementById("designStudioForm");
@@ -119,16 +117,20 @@ document.addEventListener("DOMContentLoaded", function () {
         const previewKicker = document.getElementById("previewKicker");
 
 
+        // GET SELECTED OPTIONS
+
         function getSelectedValue(name) {
 
             const selected = studioForm.querySelector(
-                `[name="${name}"]:checked`
+                '[name="' + name + '"]:checked'
             );
 
             return selected ? selected.value : "Not selected";
 
         }
 
+
+        // UPDATE LIVE PREVIEW
 
         function updatePreview() {
 
@@ -150,8 +152,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             if (previewHeading) {
-                previewHeading.innerHTML =
-                    "A beautiful<br>digital beginning.";
+                previewHeading.innerHTML = "A beautiful<br>digital beginning.";
             }
 
             if (previewDescription) {
@@ -162,44 +163,30 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             if (previewKicker) {
-
-                previewKicker.textContent =
-                    getSelectedValue("aesthetic").toUpperCase();
-
+                previewKicker.textContent = getSelectedValue("aesthetic").toUpperCase();
             }
 
+
+            // UPDATE FONT
 
             if (preview && fontChoice) {
 
                 preview.style.setProperty(
                     "--preview-heading",
-                    `"${fontChoice.dataset.heading}", Georgia, serif`
+                    '"' + fontChoice.dataset.heading + '", Georgia, serif'
                 );
 
             }
 
 
+            // UPDATE COLOURS
+
             if (preview && palette) {
 
-                preview.style.setProperty(
-                    "--preview-bg",
-                    palette.dataset.bg
-                );
-
-                preview.style.setProperty(
-                    "--preview-text",
-                    palette.dataset.text
-                );
-
-                preview.style.setProperty(
-                    "--preview-accent",
-                    palette.dataset.accent
-                );
-
-                preview.style.setProperty(
-                    "--preview-card",
-                    palette.dataset.card
-                );
+                preview.style.setProperty("--preview-bg", palette.dataset.bg);
+                preview.style.setProperty("--preview-text", palette.dataset.text);
+                preview.style.setProperty("--preview-accent", palette.dataset.accent);
+                preview.style.setProperty("--preview-card", palette.dataset.card);
 
             }
 
@@ -207,7 +194,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         studioForm.addEventListener("input", updatePreview);
-
         studioForm.addEventListener("change", updatePreview);
 
         updatePreview();
@@ -225,26 +211,15 @@ document.addEventListener("DOMContentLoaded", function () {
             const description =
                 studioForm.elements.description.value.trim() || "Not provided";
 
-            const aesthetic =
-                getSelectedValue("aesthetic");
-
-            const palette =
-                getSelectedValue("palette");
-
-            const fonts =
-                getSelectedValue("fonts");
+            const aesthetic = getSelectedValue("aesthetic");
+            const palette = getSelectedValue("palette");
+            const fonts = getSelectedValue("fonts");
 
 
             const selectedFeatures = Array.from(
-
-                studioForm.querySelectorAll(
-                    '[name="features"]:checked'
-                )
-
+                studioForm.querySelectorAll('[name="features"]:checked')
             ).map(function (item) {
-
                 return item.value;
-
             });
 
 
@@ -252,52 +227,29 @@ document.addEventListener("DOMContentLoaded", function () {
                 studioForm.elements.notes.value.trim() || "No additional notes";
 
 
-            const brief = [
-
-                "KHOÉ GROUP - WEBSITE DESIGN BRIEF",
-
+            return [
+                "KHOE GROUP - WEBSITE DESIGN BRIEF",
                 "====================================",
-
                 "",
-
                 "BUSINESS DETAILS",
-
                 "Business / Brand Name: " + business,
-
                 "Business Description: " + description,
-
                 "",
-
                 "WEBSITE DESIGN PREFERENCES",
-
                 "Preferred Website Aesthetic: " + aesthetic,
-
                 "Preferred Colour Palette: " + palette,
-
                 "Preferred Typography: " + fonts,
-
                 "",
-
                 "WEBSITE PAGES AND FEATURES",
-
                 selectedFeatures.length > 0
                     ? selectedFeatures.join(", ")
                     : "No features selected",
-
                 "",
-
                 "ADDITIONAL NOTES",
-
                 notes,
-
                 "",
-
                 "These selections represent my initial website design preferences."
-
             ].join("\n");
-
-
-            return brief;
 
         }
 
@@ -311,7 +263,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (sendBriefButton) {
 
-            sendBriefButton.addEventListener("click", function () {
+            sendBriefButton.addEventListener("click", function (event) {
+
+                event.preventDefault();
 
                 const brief = createDesignBrief();
 
@@ -345,11 +299,8 @@ document.addEventListener("DOMContentLoaded", function () {
             setTimeout(function () {
 
                 projectIdea.scrollIntoView({
-
                     behavior: "smooth",
-
                     block: "center"
-
                 });
 
                 projectIdea.focus();
@@ -362,7 +313,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==========================================
-    // START A PROJECT - EMAILJS ENQUIRY SYSTEM
+    // START A PROJECT - EMAILJS
     // ==========================================
 
     const projectForm = document.getElementById("projectForm");
@@ -377,63 +328,63 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+
+            // CHECK EMAILJS
+
             if (typeof emailjs === "undefined") {
 
-                alert("The email service is currently unavailable. Please try again later.");
+                alert("Email service unavailable. Please contact info.khoegroup@gmail.com directly.");
 
                 return;
 
             }
 
 
+            // COLLECT FORM INFORMATION
+
             const formData = new FormData(projectForm);
-
-
-            // COLLECT CUSTOMER INFORMATION
 
             const templateParams = {
 
                 name: formData.get("name"),
-
                 business: formData.get("business"),
-
                 email: formData.get("email"),
-
                 phone: formData.get("phone"),
-
                 service: formData.get("service"),
-
                 existing: formData.get("existing"),
-
                 budget: formData.get("budget") || "Not specified",
-
                 message: formData.get("message")
 
             };
 
 
-            // PREVENT MULTIPLE SUBMISSIONS
+            // SUBMIT BUTTON
 
             const submitButton = projectForm.querySelector(
                 'button[type="submit"], input[type="submit"]'
             );
 
-            const originalButtonText = submitButton
+            const originalText = submitButton
                 ? submitButton.textContent
                 : "";
+
 
             if (submitButton) {
 
                 submitButton.disabled = true;
 
-                submitButton.textContent = "SENDING...";
+                if (submitButton.tagName === "INPUT") {
+                    submitButton.value = "SENDING...";
+                } else {
+                    submitButton.textContent = "SENDING...";
+                }
 
             }
 
 
             try {
 
-                // SEND ENQUIRY TO KHOÉ GROUP
+                // SEND BUSINESS NOTIFICATION
 
                 await emailjs.send(
                     "service_zbxnmx",
@@ -442,7 +393,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 );
 
 
-                // SEND AUTOMATIC CONFIRMATION TO CUSTOMER
+                // SEND CUSTOMER CONFIRMATION
 
                 await emailjs.send(
                     "service_zbxnmx",
@@ -451,27 +402,30 @@ document.addEventListener("DOMContentLoaded", function () {
                 );
 
 
-                // DISPLAY SUCCESS MESSAGE
+                // SUCCESS MESSAGE
 
                 const success = document.getElementById("formSuccess");
 
                 if (success) {
 
                     success.textContent =
-                        "Thank you for contacting KHOÉ GROUP! Your enquiry has been received. We will get back to you as soon as possible.";
+                        "Thank you for contacting KHOE GROUP! We have received your enquiry and will get back to you as soon as possible.";
 
                     success.classList.add("show");
 
+                    success.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
                 } else {
 
-                    alert(
-                        "Thank you! Your enquiry has been sent successfully."
-                    );
+                    alert("Your enquiry has been sent successfully!");
 
                 }
 
 
-                // CLEAR FORM AFTER SUCCESSFUL SUBMISSION
+                // CLEAR FORM
 
                 projectForm.reset();
 
@@ -481,18 +435,22 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.error("EmailJS Error:", error);
 
                 alert(
-                    "Sorry, we could not send your enquiry. Please try again or contact us directly at info.khoegroup@gmail.com."
+                    "Your enquiry could not be sent. Please try again or email info.khoegroup@gmail.com."
                 );
 
             } finally {
 
-                // RESTORE SUBMIT BUTTON
+                // RESTORE BUTTON
 
                 if (submitButton) {
 
                     submitButton.disabled = false;
 
-                    submitButton.textContent = originalButtonText;
+                    if (submitButton.tagName === "INPUT") {
+                        submitButton.value = originalText;
+                    } else {
+                        submitButton.textContent = originalText;
+                    }
 
                 }
 
