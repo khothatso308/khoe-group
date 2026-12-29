@@ -386,7 +386,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 // SEND BUSINESS NOTIFICATION
 
                 await emailjs.send(
-                    "service_zbxnmx",
+                    "service_zbxnmxv",
                     "template_562st79",
                     templateParams
                 );
@@ -395,7 +395,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 // SEND CUSTOMER CONFIRMATION
 
                 await emailjs.send(
-                    "service_zbxnmx",
+                    "service_zbxnmxv",
                     "template_a87i8q3",
                     templateParams
                 );
