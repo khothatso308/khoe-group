@@ -3075,3 +3075,42 @@ body {
     }
 
 }
+/* Elegant KHOÉ GROUP arrow icons */
+
+.arrow-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #e8a0bd;
+    background: transparent;
+
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+
+    width: auto;
+    height: auto;
+
+    line-height: 1;
+    margin-left: 6px;
+
+    vertical-align: middle;
+    border: none;
+    box-shadow: none;
+}
+
+/* Mobile arrow styling */
+
+@media screen and (max-width: 600px) {
+
+    .arrow-icon {
+        font-size: 15px;
+        color: #e8a0bd;
+        background: transparent;
+        width: auto;
+        height: auto;
+        padding: 0;
+    }
+
+}
